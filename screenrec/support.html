@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScreenRec Support</title>
+  <meta name="description" content="Support and troubleshooting for ScreenRec for macOS.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">ScreenRec</a>
+      <nav>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta">ScreenRec for macOS</p>
+    <h1>Support</h1>
+    <p class="lede">For bug reports, feature requests, or permission problems, email us. Please include your macOS version, Mac model, and the steps that led to the issue.</p>
+
+    <div class="card">
+      <h2>Contact</h2>
+      <p><strong>Email:</strong> <a href="mailto:fzxfzx5539@gmail.com?subject=ScreenRec%20Support">fzxfzx5539@gmail.com</a></p>
+      <p>We read every message, but cannot guarantee a specific response time.</p>
+    </div>
+
+    <h2>Screen Recording permission</h2>
+    <ol>
+      <li>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording</strong>.</li>
+      <li>Make sure ScreenRec is listed and enabled.</li>
+      <li>If it is not listed, launch ScreenRec, choose a recording mode, and click <strong>Request Permission</strong> so macOS registers the app.</li>
+      <li>After changing the permission, quit ScreenRec completely and open it again.</li>
+      <li>Run the signed app from a stable location such as <code>/Applications</code>. Ad-hoc builds and changing app paths can create separate permission identities.</li>
+    </ol>
+
+    <h2>System audio is missing</h2>
+    <ul>
+      <li>Confirm <strong>System Audio</strong> is enabled in ScreenRec Settings.</li>
+      <li>Play audio through the current output device while recording.</li>
+      <li>Some DRM-protected apps and protected content cannot be captured by macOS screen-recording APIs.</li>
+      <li>If you record a single window, system audio may depend on the selected window and macOS version. Try full-screen recording to verify audio capture.</li>
+    </ul>
+
+    <h2>Microphone or camera is unavailable</h2>
+    <ul>
+      <li>Check <strong>System Settings &gt; Privacy &amp; Security &gt; Microphone</strong> and <strong>Camera</strong>.</li>
+      <li>Make sure another app is not holding the device exclusively.</li>
+      <li>Choose the correct device in ScreenRec Settings.</li>
+    </ul>
+
+    <h2>Transcription is unavailable</h2>
+    <p>Transcription uses Apple's on-device Speech framework. The required language model must be installed on your Mac, and Speech Recognition permission must be granted. If the current language has no on-device model, ScreenRec tries English (United States). If neither is available, the feature reports an error instead of uploading your audio.</p>
+
+    <h2>Where files are saved</h2>
+    <p>Recordings: <code>~/Movies/ScreenRec</code><br>
+       Screenshots: <code>~/Movies/ScreenRec/Screenshots</code></p>
+    <p>Use <strong>Recordings</strong> in the app to reveal, play, export, or delete files. Deleting a recording also removes its optional microphone and system-audio sidecar files.</p>
+
+    <h2>Privacy</h2>
+    <p>ScreenRec does not upload recordings, screenshots, microphone audio, camera video, or transcripts. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+
+    <hr>
+
+    <h2>中文支持</h2>
+    <p>如需反馈问题，请发送邮件至 <a href="mailto:fzxfzx5539@gmail.com?subject=ScreenRec%20%E6%94%AF%E6%8C%81">fzxfzx5539@gmail.com</a>，并附上 macOS 版本、Mac 型号和复现步骤。</p>
+    <ul>
+      <li>录屏权限：系统设置 &gt; 隐私与安全性 &gt; 屏幕与系统音频录制，启用 ScreenRec 后完全退出并重新打开。</li>
+      <li>系统声音：确认设置中已开启“系统声音”，并检查当前输出设备；受 DRM 保护的内容可能无法录制。</li>
+      <li>语音转字幕：依赖 Apple 设备端语音模型和语音识别权限；模型不可用时会提示错误，不会上传音频。</li>
+      <li>文件位置：录制文件在 <code>~/Movies/ScreenRec</code>，截图在 <code>~/Movies/ScreenRec/Screenshots</code>。</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 ScreenRec. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>
