@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Day Support</title>
+  <meta name="description" content="Support and frequently asked questions for Memory Day, a local, offline countdown and memory app for iPhone.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --text: #111111;
+      --muted: #6b6b70;
+      --accent: #111111;
+      --accent-contrast: #ffffff;
+      --border: #e5e5ea;
+      --shadow: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --accent: #f5f5f7;
+        --accent-contrast: #111111;
+        --border: #38383a;
+        --shadow: rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .site-header .inner,
+    main,
+    .site-footer .inner {
+      width: min(860px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      color: var(--text);
+      font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 16px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: var(--text); }
+
+    main { padding: 48px 0 64px; }
+
+    h1, h2 {
+      font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+      letter-spacing: -0.03em;
+    }
+
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; margin: 0 0 12px; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 42px 0 10px; }
+    h3 { font-size: 17px; margin: 0; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    .lede { color: var(--muted); font-size: 17px; max-width: 720px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0 0 26px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin: 18px 0;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-card h2 { margin: 0 0 6px; }
+    .contact-card p { margin: 0; color: var(--muted); max-width: 520px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 12px 0;
+      padding: 0 20px;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 17px 28px 17px 0;
+      font-size: 15px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details .answer {
+      border-top: 1px solid var(--border);
+      padding: 14px 0 18px;
+      color: var(--muted);
+    }
+
+    details .answer p { margin: 0 0 10px; }
+    details .answer p:last-child { margin-bottom: 0; }
+    details .answer ul { margin: 8px 0 0; }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      margin: 20px 0;
+      padding: 4px 0 4px 16px;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .site-footer .inner {
+      padding: 24px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 620px) {
+      .site-header .inner { align-items: flex-start; flex-direction: column; }
+      main { padding-top: 32px; }
+      .card { padding: 20px; }
+      .contact-card { align-items: flex-start; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .site-header, .site-footer, .actions { display: none; }
+      main { width: 100%; padding: 0; }
+      details { break-inside: avoid; box-shadow: none; }
+      details .answer { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="#">Memory Day</a>
+      <nav>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Memory Day Support</h1>
+    <p class="lede">Memory Day is a calm, private countdown and memory app for iPhone. Most questions are answered below — and if you need help, email us directly.</p>
+    <p class="meta"><strong>Last updated:</strong> December 24, 2026</p>
+
+    <section class="card contact-card" aria-labelledby="contact-card-title">
+      <div>
+        <h2 id="contact-card-title">Need a hand?</h2>
+        <p>Tell us what happened and which screen you were on. We read every message and reply as soon as we can.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="mailto:fzxfzx5539@gmail.com?subject=Memory%20Day%20support">Email support</a>
+      </div>
+    </section>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <details open>
+      <summary>How do I add a day to the timeline?</summary>
+      <div class="answer">
+        <p>Tap <strong>Add a day</strong> (the + button at the bottom right of the Timeline), or press <strong>N</strong> on a keyboard. Give the day a name, pick its date, choose a Book, and optionally turn on a yearly repeat or a reminder. Tap <strong>Put on the axis</strong> to save it.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Where are my days stored? Is there an account or cloud sync?</summary>
+      <div class="answer">
+        <p>Everything stays on your iPhone. Memory Day has no account, no sign-up, no server and no cloud sync. Your days, Books, notes, reminder choices, settings and chosen photos are stored locally in the app’s private storage (and a private App Group container shared with its widgets).</p>
+        <p>Deleting the app removes its local data from your device. Copies included in your own device backups are controlled by Apple’s backup service.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I back up my days or move to a new iPhone?</summary>
+      <div class="answer">
+        <p>Open <strong>Settings &gt; About &amp; data &gt; Export</strong>. Memory Day creates a local JSON file with your days and opens the iOS share sheet so you can save it to Files or send it to yourself.</p>
+        <p>Photos you added as backgrounds are kept in the app’s private folder and are not included in that JSON file. Save any photos you want to keep separately before deleting the app.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I restore an archived day?</summary>
+      <div class="answer">
+        <p>Scroll to the bottom of the Timeline and tap <strong>The axis ends here</strong>, or open <strong>Settings &gt; Archive</strong>. Tap an archived day to restore it straight back to the axis. To restore or delete several days at once, tap <strong>Manage</strong>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Why don’t my reminders arrive?</summary>
+      <div class="answer">
+        <p>Memory Day schedules reminders locally — no server is involved. If a reminder does not appear:</p>
+        <ul>
+          <li>Open <strong>iOS Settings &gt; Notifications &gt; Memory Day</strong> and make sure notifications are allowed.</li>
+          <li>Check that Focus or Do Not Disturb is not silencing the app.</li>
+          <li>Open the day in Memory Day and confirm that a reminder is turned on and the delivery time is what you expect.</li>
+          <li>For repeating days, only the next occurrence is scheduled.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>My widget is not updating or I can’t find it.</summary>
+      <div class="answer">
+        <p>After installing Memory Day, open the app once so it can write its local widget snapshot. Then long-press an empty area of the Home Screen, tap the <strong>+</strong> button, search for <strong>Memory Day</strong>, and choose a size.</p>
+        <p>If a widget looks out of date, open the app briefly or remove and re-add the widget. Widgets refresh on the system’s schedule and use the shared local snapshot; they work offline.</p>
+        <p>On iOS 17 and later, long-press a placed countdown widget and choose <strong>Edit Widget</strong> to change its pinned day, style or background.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Why isn’t a Live Activity showing?</summary>
+      <div class="answer">
+        <p>Live Activities require iOS 16.2 or later and a supported iPhone. Make sure Live Activities are allowed in <strong>iOS Settings &gt; Memory Day</strong>, then turn on the Live Activity toggle on the app’s <strong>Widgets</strong> page for the day you want to keep visible.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I add my own background photo?</summary>
+      <div class="answer">
+        <p>Open <strong>Background</strong> from the Timeline header to change the whole app’s backdrop, or open any day and tap <strong>Aa</strong> to dress that day on its own. Choose <strong>Photo</strong>, then <strong>Pick one</strong> to select an image with the system photo picker. Only the photo you choose is read by the app.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I share a day or save a share card?</summary>
+      <div class="answer">
+        <p>Open a day, or expand a node on the Timeline, and tap <strong>Share</strong>. Pick <strong>Big number</strong>, <strong>Slice of the axis</strong> or <strong>Photo</strong>, then tap <strong>Save image</strong> to add the card to Photos. Photo cards use that day’s background image.</p>
+        <p>You can also tap <strong>Copy deep link</strong> to copy a link that opens the day directly inside Memory Day. Saving a card needs add-only access to Photos; the app cannot read your photo library through that permission.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Memory Day collect my data?</summary>
+      <div class="answer">
+        <p>No. There are no ads, no analytics, no tracking and no third-party advertising SDKs. Your days, Books, photos, notes and settings stay on your device. You can read the full Privacy Policy from the App Store listing or from <strong>Settings &gt; Privacy Policy</strong> inside the app.</p>
+      </div>
+    </details>
+
+    <h2 id="contact">Contact us</h2>
+    <p>Still stuck or found a bug? Email <a href="mailto:fzxfzx5539@gmail.com?subject=Memory%20Day%20support">fzxfzx5539@gmail.com</a> and include the details below so we can help faster.</p>
+    <div class="card">
+      <h3>Helpful details to include</h3>
+      <ul>
+        <li>Your iPhone model and iOS version</li>
+        <li>The Memory Day app version from <strong>Settings &gt; About &amp; data</strong></li>
+        <li>The screen you were on and the steps that led to the issue</li>
+        <li>A screenshot if the problem is visual</li>
+      </ul>
+      <p class="note">Please do not send passwords or sensitive personal information. Memory Day has no account, so we cannot see or recover days stored only on your device.</p>
+      <div class="actions">
+        <a class="button" href="mailto:fzxfzx5539@gmail.com?subject=Memory%20Day%20support">Email support</a>
+        <a class="button secondary" href="#faq">Back to FAQ</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Memory Day</span>
+      <span>Made for iPhone · Works offline</span>
+    </div>
+  </footer>
+</body>
+</html>
