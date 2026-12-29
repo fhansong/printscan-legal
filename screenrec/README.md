@@ -48,7 +48,7 @@ ruby Scripts/build_legal_site.rb
    <key>SRPrivacyPolicyURL</key>
    <string>https://example.com/screenrec/privacy.html</string>
    <key>SRSupportEmail</key>
-   <string>fzxfzx5539@gmail.com</string>
+   <string>653134277@qq.com</string>
    <key>SRTermsOfUseURL</key>
    <string>https://example.com/screenrec/terms.html</string>
    ```
@@ -64,5 +64,5 @@ ruby Scripts/build_legal_site.rb
 ## 说明
 
 - 当前版本没有订阅或应用内购买，因此不需要在 App Store 描述里添加订阅 EULA 链接；标准 Apple EULA 自动适用。
-- 页面中的联系邮箱是 `fzxfzx5539@gmail.com`。如果更换支持邮箱，请同时更新 Markdown 源文件、`Info.plist` 和本页面。
+- 页面中的联系邮箱是 `653134277@qq.com`。如果更换支持邮箱，请同时更新 Markdown 源文件、`Info.plist` 和本页面。
 - 部署到公网前请确认页面中的主体名称、联系方式和生效日期符合你的实际情况。

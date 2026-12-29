@@ -37,7 +37,7 @@ Fill the public URLs into App Store Connect:
 
 ## Before publishing
 
-- Confirm the contact email (`fzxfzx5539@gmail.com`) matches the support address used in the App Store listing and the app.
+- Confirm the contact email (`653134277@qq.com`) matches the support address used in the App Store listing and the app.
 - Update the effective/last-updated dates if you edit the legal text.
 - Confirm the developer/publisher name and the governing-law wording match your actual business setup.
 - The pages describe the current local-only version of Memory Day: no account, server, cloud sync, analytics, advertising, third-party tracking SDKs, subscriptions, or in-app purchases.
