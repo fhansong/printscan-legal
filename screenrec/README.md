@@ -7,8 +7,10 @@
 - `index.html`：法律与支持入口
 - `privacy.html`：英文隐私政策
 - `privacy-zh.html`：中文隐私政策
+- `privacy-ja.html`：日语隐私政策
 - `terms.html`：英文用户协议
 - `terms-zh.html`：中文用户协议
+- `terms-ja.html`：日语用户协议
 - `support.html`：中英文支持与权限排查
 - `styles.css`：页面样式
 
@@ -48,7 +50,7 @@ ruby Scripts/build_legal_site.rb
    <key>SRPrivacyPolicyURL</key>
    <string>https://example.com/screenrec/privacy.html</string>
    <key>SRSupportEmail</key>
-   <string>653134277@qq.com</string>
+   <string>fzxfzx5539@gmail.com</string>
    <key>SRTermsOfUseURL</key>
    <string>https://example.com/screenrec/terms.html</string>
    ```
@@ -63,6 +65,6 @@ ruby Scripts/build_legal_site.rb
 
 ## 说明
 
-- 当前版本没有订阅或应用内购买，因此不需要在 App Store 描述里添加订阅 EULA 链接；标准 Apple EULA 自动适用。
-- 页面中的联系邮箱是 `653134277@qq.com`。如果更换支持邮箱，请同时更新 Markdown 源文件、`Info.plist` 和本页面。
+- 当前版本包含一个可选的一次性 ScreenRec Pro 非消耗型内购，没有订阅，因此不需要在 App Store 描述里添加自动续订 EULA 链接；标准 Apple EULA 自动适用。
+- 页面中的联系邮箱是 `fzxfzx5539@gmail.com`。如果更换支持邮箱，请同时更新 Markdown 源文件、`Info.plist` 和本页面。
 - 部署到公网前请确认页面中的主体名称、联系方式和生效日期符合你的实际情况。
